@@ -89,20 +89,20 @@
       <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase">
-            <span>Facturado (Con OC)</span>
+            <span>Facturado (OC / OS)</span>
             <i data-lucide="file-check-2" class="w-4 h-4 text-indigo-600"></i>
           </div>
           <p id="kpiVentasOC" class="text-2xl font-bold text-slate-900 mt-2">S/ 0.00</p>
-          <p id="kpiCountOC" class="text-xs text-slate-500 mt-1">0 proyectos con OC</p>
+          <p id="kpiCountOC" class="text-xs text-slate-500 mt-1">0 órdenes de compra/servicio</p>
         </div>
 
         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase">
-            <span>Mantenimientos (Sin OC)</span>
-            <i data-lucide="wrench" class="w-4 h-4 text-emerald-600"></i>
+            <span>Facturado (Contratos)</span>
+            <i data-lucide="file-signature" class="w-4 h-4 text-blue-600"></i>
           </div>
-          <p id="kpiVentasMant" class="text-2xl font-bold text-slate-900 mt-2">S/ 0.00</p>
-          <p id="kpiCountMant" class="text-xs text-slate-500 mt-1">0 servicios directos</p>
+          <p id="kpiVentasCont" class="text-2xl font-bold text-slate-900 mt-2">S/ 0.00</p>
+          <p id="kpiCountCont" class="text-xs text-slate-500 mt-1">0 contratos (0 con capacitación)</p>
         </div>
 
         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
@@ -117,7 +117,7 @@
         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase">
             <span>Margen Bruto</span>
-            <i data-lucide="trending-up" class="w-4 h-4 text-blue-600"></i>
+            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600"></i>
           </div>
           <p id="kpiMargen" class="text-2xl font-bold text-emerald-700 mt-2">S/ 0.00</p>
           <p class="text-xs text-slate-500 mt-1">Ingresos menos costos prov.</p>
@@ -143,10 +143,10 @@
             </select>
             <select id="filtroTipo" class="text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white">
               <option value="ALL">Todos los tipos</option>
-              <option value="OC">Con Orden de Compra</option>
-              <option value="MANT">Mantenimiento (Sin OC)</option>
+              <option value="OC">OC / OS</option>
+              <option value="CONTRATO">Contratos</option>
             </select>
-            <input type="text" id="buscador" placeholder="Buscar cliente, proyecto, OC..." class="text-sm border border-slate-300 rounded-lg px-3 py-2 w-full sm:w-64" />
+            <input type="text" id="buscador" placeholder="Buscar cliente, proyecto, OC/Contrato..." class="text-sm border border-slate-300 rounded-lg px-3 py-2 w-full sm:w-64" />
           </div>
           <button id="btnExportar" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center justify-center gap-2">
             <i data-lucide="download" class="w-4 h-4"></i>
@@ -159,7 +159,7 @@
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
                 <th class="py-3.5 px-4">Mes / Tipo</th>
-                <th class="py-3.5 px-4">Cliente y Proyecto</th>
+                <th class="py-3.5 px-4">Cliente, Proyecto y Alcance</th>
                 <th class="py-3.5 px-4">Factura Venta</th>
                 <th class="py-3.5 px-4">Licencia y Proveedor</th>
                 <th class="py-3.5 px-4">Margen</th>
@@ -205,7 +205,7 @@
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1">Razón Social / Entidad *</label>
-          <input type="text" id="cli_razon" required placeholder="Ej. La Marina de Guerra del Perú" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2" />
+          <input type="text" id="cli_razon" required placeholder="Ej. Superintendencia Nacional de Bienes Estatales" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2" />
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1">Contacto / Área</label>
@@ -219,7 +219,7 @@
     </div>
   </div>
 
-  <!-- MODAL PROYECTO (Enlaza las 5 colecciones) -->
+  <!-- MODAL PROYECTO -->
   <div id="modalProyecto" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-xl max-w-3xl w-full max-h-[92vh] overflow-y-auto">
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
@@ -235,18 +235,18 @@
 
         <!-- Tipo -->
         <div id="selectorTipoBox" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label class="cursor-pointer border-2 rounded-xl p-3 flex items-start gap-3" id="cardTipoOC">
+          <label class="cursor-pointer border-2 rounded-xl p-3 flex items-start gap-3 border-indigo-200 bg-indigo-50/30">
             <input type="radio" name="tipo" value="OC" checked class="mt-1" />
             <div>
-              <p class="font-bold text-sm">Proyecto con Orden de Compra</p>
-              <p class="text-xs text-slate-500">Ej. La Marina: OC + Licencia + Factura Proveedor.</p>
+              <p class="font-bold text-sm">Orden de Compra / Servicio (OC / OS)</p>
+              <p class="text-xs text-slate-500">Venta puntual respaldada por una OC u OS.</p>
             </div>
           </label>
-          <label class="cursor-pointer border-2 rounded-xl p-3 flex items-start gap-3" id="cardTipoMANT">
-            <input type="radio" name="tipo" value="MANT" class="mt-1" />
+          <label class="cursor-pointer border-2 rounded-xl p-3 flex items-start gap-3 border-blue-200 bg-blue-50/30">
+            <input type="radio" name="tipo" value="CONTRATO" class="mt-1" />
             <div>
-              <p class="font-bold text-sm">Mantenimiento / Servicio sin OC</p>
-              <p class="text-xs text-slate-500">Ej. FOVIMAR: servicio directo sin compra de licencia.</p>
+              <p class="font-bold text-sm">Contrato (1 o 2 años)</p>
+              <p class="text-xs text-slate-500">Con mantenimiento semestral, soporte o capacitaciones.</p>
             </div>
           </label>
         </div>
@@ -269,14 +269,48 @@
               <label class="block text-xs font-medium mb-1">Nombre del Proyecto / Servicio *</label>
               <input type="text" id="nombre_proyecto" required class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white" />
             </div>
-            <div id="campoOCNumero">
-              <label class="block text-xs font-medium mb-1">N° Orden de Compra</label>
+            <div>
+              <label id="labelDocNumero" class="block text-xs font-medium mb-1">N° OC / OS</label>
               <input type="text" id="oc_numero" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white" />
             </div>
           </div>
-          <div id="campoOCArchivo">
-            <label class="block text-xs font-medium mb-1">Enlace Google Drive de la OC</label>
+          <div>
+            <label id="labelDocUrl" class="block text-xs font-medium mb-1">Enlace Google Drive (OC / OS / Contrato)</label>
             <input type="url" id="oc_url" placeholder="https://drive.google.com/..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white" />
+          </div>
+
+          <!-- Campos específicos de Contrato -->
+          <div id="camposContrato" class="hidden pt-3 border-t border-slate-200 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium mb-1">Duración del Contrato</label>
+                <select id="contrato_duracion" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white">
+                  <option value="1 año">1 año</option>
+                  <option value="2 años">2 años</option>
+                  <option value="3 años">3 años</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Mantenimiento / Soporte</label>
+                <select id="contrato_soporte" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white">
+                  <option value="Mantenimiento semestral">Mantenimiento semestral</option>
+                  <option value="Soporte técnico">Soporte técnico</option>
+                  <option value="Mantenimiento semestral + Soporte técnico">Mantenimiento semestral + Soporte técnico</option>
+                  <option value="No aplica">No aplica</option>
+                </select>
+              </div>
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700">
+              <input type="checkbox" id="incluye_capacitacion" class="w-4 h-4 rounded border-slate-300 text-indigo-600" />
+              <span>Este contrato incluye capacitación al cliente</span>
+            </label>
+          </div>
+
+          <!-- Notas u Observaciones (visible siempre) -->
+          <div>
+            <label class="block text-xs font-medium mb-1">Notas / Observaciones (ej. detalle de capacitación, horarios, entregables)</label>
+            <textarea id="notas_proyecto" rows="2" placeholder="Ej. Incluye 1 capacitación virtual de 4 horas para el área de TI..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white"></textarea>
           </div>
         </div>
 
@@ -316,7 +350,7 @@
 
         <!-- Tablas Licencias y Facturas Proveedor -->
         <div id="seccionProveedorLicencia" class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-3">
-          <h4 class="font-bold text-xs uppercase text-amber-900">Tablas: licencias y facturas_proveedor</h4>
+          <h4 class="font-bold text-xs uppercase text-amber-900">Tablas: licencias y facturas_proveedor (Opcional si no hay compra externa)</h4>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 border-b border-amber-200 pb-3">
             <div>
               <label class="block text-xs font-medium mb-1">Licencia / Producto</label>
@@ -423,8 +457,9 @@
         renderClientes();
         actualizarSelectClientes();
       });
-      onSnapshot(query(collection(db, "proyectos"), orderBy("mes_venta", "desc")), snap => {
-        proyectos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      onSnapshot(collection(db, "proyectos"), snap => {
+        proyectos = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.mes_venta || '').localeCompare(a.mes_venta || ''));
         actualizarSelectMeses();
         renderProyectos();
       });
@@ -494,8 +529,12 @@
         tipo_operacion: tipo,
         mes_venta: document.getElementById('mes').value,
         nombre_proyecto: document.getElementById('nombre_proyecto').value.trim(),
-        oc_numero: tipo === 'OC' ? document.getElementById('oc_numero').value.trim() : '',
-        oc_url: tipo === 'OC' ? document.getElementById('oc_url').value.trim() : ''
+        oc_numero: document.getElementById('oc_numero').value.trim(),
+        oc_url: document.getElementById('oc_url').value.trim(),
+        contrato_duracion: tipo === 'CONTRATO' ? document.getElementById('contrato_duracion').value : '',
+        contrato_soporte: tipo === 'CONTRATO' ? document.getElementById('contrato_soporte').value : '',
+        incluye_capacitacion: tipo === 'CONTRATO' ? document.getElementById('incluye_capacitacion').checked : false,
+        notas: document.getElementById('notas_proyecto').value.trim()
       };
 
       let finalProyId = proyId;
@@ -520,28 +559,34 @@
       if (vId) await updateDoc(doc(db, "facturas_venta", vId), dataVenta);
       else await addDoc(collection(db, "facturas_venta"), dataVenta);
 
-      // Tablas licencias y facturas_proveedor (si es OC)
-      if (tipo === 'OC') {
+      // Tablas licencias y facturas_proveedor (si llenaron algún dato)
+      const licDetalle = document.getElementById('lic_detalle').value.trim();
+      const licUrl = document.getElementById('lic_url').value.trim();
+      const lId = document.getElementById('licenciaDocId').value;
+      if (licDetalle || licUrl || lId) {
         const dataLic = {
           proyecto_id: finalProyId,
-          producto_detalle: document.getElementById('lic_detalle').value.trim(),
+          producto_detalle: licDetalle,
           fecha_vencimiento: document.getElementById('lic_vencimiento').value,
-          certificado_url: document.getElementById('lic_url').value.trim()
+          certificado_url: licUrl
         };
-        const lId = document.getElementById('licenciaDocId').value;
         if (lId) await updateDoc(doc(db, "licencias", lId), dataLic);
         else await addDoc(collection(db, "licencias"), dataLic);
+      }
 
+      const provNombre = document.getElementById('prov_nombre').value.trim();
+      const provMonto = parseFloat(document.getElementById('prov_monto').value) || 0;
+      const pId = document.getElementById('provDocId').value;
+      if (provNombre || provMonto > 0 || pId) {
         const dataProv = {
           proyecto_id: finalProyId,
-          proveedor_nombre: document.getElementById('prov_nombre').value.trim(),
+          proveedor_nombre: provNombre,
           numero_factura: document.getElementById('prov_factura').value.trim(),
-          monto_costo: parseFloat(document.getElementById('prov_monto').value) || 0,
+          monto_costo: provMonto,
           fecha_vencimiento: document.getElementById('prov_vencimiento').value,
           estado_pago: document.getElementById('prov_estado').value,
           archivo_url: document.getElementById('prov_url').value.trim()
         };
-        const pId = document.getElementById('provDocId').value;
         if (pId) await updateDoc(doc(db, "facturas_proveedor", pId), dataProv);
         else await addDoc(collection(db, "facturas_proveedor"), dataProv);
       }
@@ -575,15 +620,20 @@
       document.getElementById('licenciaDocId').value = l.id || '';
       document.getElementById('provDocId').value = pr.id || '';
       document.getElementById('modalTitulo').textContent = `Editar: ${p.nombre_proyecto}`;
-      document.getElementById('selectorTipoBox').style.display = 'none';
-      document.querySelector(`input[name="tipo"][value="${p.tipo_operacion}"]`).checked = true;
+
+      const tipoVal = p.tipo_operacion === 'CONTRATO' ? 'CONTRATO' : 'OC';
+      document.querySelector(`input[name="tipo"][value="${tipoVal}"]`).checked = true;
       cambiarTipo();
 
-      document.getElementById('mes').value = p.mes_venta;
-      document.getElementById('cliente_select').value = p.cliente_id;
-      document.getElementById('nombre_proyecto').value = p.nombre_proyecto;
+      document.getElementById('mes').value = p.mes_venta || '';
+      document.getElementById('cliente_select').value = p.cliente_id || '';
+      document.getElementById('nombre_proyecto').value = p.nombre_proyecto || '';
       document.getElementById('oc_numero').value = p.oc_numero || '';
       document.getElementById('oc_url').value = p.oc_url || '';
+      document.getElementById('contrato_duracion').value = p.contrato_duracion || '1 año';
+      document.getElementById('contrato_soporte').value = p.contrato_soporte || 'Mantenimiento semestral';
+      document.getElementById('incluye_capacitacion').checked = !!p.incluye_capacitacion;
+      document.getElementById('notas_proyecto').value = p.notas || '';
 
       document.getElementById('venta_factura').value = v.numero_factura || '';
       document.getElementById('venta_moneda').value = v.moneda || 'PEN';
@@ -612,7 +662,7 @@
     function actualizarSelectMeses() {
       const sel = document.getElementById('filtroMes');
       const cur = sel.value;
-      const meses = [...new Set(proyectos.map(p => p.mes_venta))].sort().reverse();
+      const meses = [...new Set(proyectos.map(p => p.mes_venta).filter(Boolean))].sort().reverse();
       sel.innerHTML = '<option value="ALL">Todos los meses</option>' + meses.map(m => `<option value="${m}">${m}</option>`).join('');
       if (meses.includes(cur)) sel.value = cur;
     }
@@ -623,7 +673,6 @@
       const tipoF = document.getElementById('filtroTipo').value;
       const txt = document.getElementById('buscador').value.toLowerCase();
 
-      // Unir las 5 tablas en memoria
       const unidos = proyectos.map(p => {
         const v = ventas.find(x => x.proyecto_id === p.id) || {};
         const l = licencias.find(x => x.proyecto_id === p.id) || {};
@@ -637,7 +686,7 @@
       });
 
       // Alertas de facturas de proveedores
-      const alertas = unidos.filter(u => u.tipo_operacion === 'OC' && u.pr.estado_pago === 'Pendiente' && u.diasVenc !== null && u.diasVenc <= 7);
+      const alertas = unidos.filter(u => u.pr.estado_pago === 'Pendiente' && u.diasVenc !== null && u.diasVenc <= 7);
       const panelAlertas = document.getElementById('panelAlertas');
       if (alertas.length > 0) {
         panelAlertas.classList.remove('hidden');
@@ -655,30 +704,32 @@
         panelAlertas.classList.add('hidden');
       }
 
-      const filtrados = unidos.filter(u =>
-        (mesF === 'ALL' || u.mes_venta === mesF) &&
-        (tipoF === 'ALL' || u.tipo_operacion === tipoF) &&
-        (!txt || [u.cliente_nombre, u.nombre_proyecto, u.oc_numero, u.v.numero_factura, u.pr.proveedor_nombre].some(x => x && x.toLowerCase().includes(txt)))
-      );
+      const filtrados = unidos.filter(u => {
+        const esContrato = u.tipo_operacion === 'CONTRATO';
+        const matchTipo = tipoF === 'ALL' || (tipoF === 'CONTRATO' ? esContrato : !esContrato);
+        return (mesF === 'ALL' || u.mes_venta === mesF) && matchTipo &&
+          (!txt || [u.cliente_nombre, u.nombre_proyecto, u.oc_numero, u.notas, u.v.numero_factura, u.pr.proveedor_nombre].some(x => x && x.toLowerCase().includes(txt)));
+      });
 
-      let tOC = 0, cOC = 0, tMant = 0, cMant = 0, tCost = 0, pendP = 0;
+      let tOC = 0, cOC = 0, tCont = 0, cCont = 0, cCap = 0, tCost = 0, pendP = 0;
       filtrados.forEach(u => {
-        if (u.tipo_operacion === 'OC') {
-          tOC += Number(u.v.monto_total || 0); cOC++;
-          tCost += Number(u.pr.monto_costo || 0);
-          if (u.pr.estado_pago === 'Pendiente') pendP++;
+        if (u.tipo_operacion === 'CONTRATO') {
+          tCont += Number(u.v.monto_total || 0); cCont++;
+          if (u.incluye_capacitacion) cCap++;
         } else {
-          tMant += Number(u.v.monto_total || 0); cMant++;
+          tOC += Number(u.v.monto_total || 0); cOC++;
         }
+        tCost += Number(u.pr.monto_costo || 0);
+        if (u.pr.estado_pago === 'Pendiente') pendP++;
       });
 
       document.getElementById('kpiVentasOC').textContent = fmt(tOC);
-      document.getElementById('kpiCountOC').textContent = `${cOC} proyecto(s) con OC`;
-      document.getElementById('kpiVentasMant').textContent = fmt(tMant);
-      document.getElementById('kpiCountMant').textContent = `${cMant} servicio(s) directos`;
+      document.getElementById('kpiCountOC').textContent = `${cOC} orden(es) de compra/servicio`;
+      document.getElementById('kpiVentasCont').textContent = fmt(tCont);
+      document.getElementById('kpiCountCont').textContent = `${cCont} contrato(s) (${cCap} con capacitación)`;
       document.getElementById('kpiCostos').textContent = fmt(tCost);
       document.getElementById('kpiPorPagar').textContent = `${pendP} factura(s) pendientes`;
-      document.getElementById('kpiMargen').textContent = fmt((tOC + tMant) - tCost);
+      document.getElementById('kpiMargen').textContent = fmt((tOC + tCont) - tCost);
 
       const tbody = document.getElementById('tablaProyectos');
       if (filtrados.length === 0) {
@@ -690,32 +741,42 @@
       document.getElementById('estadoVacio').classList.add('hidden');
 
       tbody.innerHTML = filtrados.map(u => {
-        const esOC = u.tipo_operacion === 'OC';
-        const margen = Number(u.v.monto_total || 0) - (esOC ? Number(u.pr.monto_costo || 0) : 0);
+        const esCont = u.tipo_operacion === 'CONTRATO';
+        const margen = Number(u.v.monto_total || 0) - Number(u.pr.monto_costo || 0);
         const links = [
-          u.oc_url ? `<a href="${u.oc_url}" target="_blank" class="text-indigo-600 hover:underline">OC</a>` : '',
+          u.oc_url ? `<a href="${u.oc_url}" target="_blank" class="text-indigo-600 hover:underline">${esCont ? 'Contrato' : 'OC/OS'}</a>` : '',
           u.v.archivo_url ? `<a href="${u.v.archivo_url}" target="_blank" class="text-indigo-600 hover:underline">Fact.Venta</a>` : '',
           u.l.certificado_url ? `<a href="${u.l.certificado_url}" target="_blank" class="text-amber-700 hover:underline">Licencia</a>` : '',
           u.pr.archivo_url ? `<a href="${u.pr.archivo_url}" target="_blank" class="text-rose-600 hover:underline">Fact.Prov</a>` : ''
         ].filter(Boolean).join(' · ');
 
-        const provHtml = !esOC ? '<span class="text-xs text-slate-400 italic">No aplica (Servicio directo)</span>' : `
-          <div class="text-xs space-y-0.5">
-            <p class="font-medium">${u.pr.proveedor_nombre || 'Por definir'} ${u.pr.numero_factura ? `(${u.pr.numero_factura})` : ''}</p>
-            <p>Costo: <strong>${fmt(u.pr.monto_costo, u.v.moneda)}</strong> · <span class="${u.pr.estado_pago === 'Pagada' ? 'text-emerald-700 font-semibold' : 'text-rose-600 font-semibold'}">${u.pr.estado_pago || 'Sin factura'}</span></p>
-            ${u.l.producto_detalle ? `<p class="text-slate-500">Lic: ${u.l.producto_detalle}</p>` : ''}
-          </div>`;
+        const provHtml = !u.pr.proveedor_nombre && !u.pr.monto_costo && !u.l.producto_detalle
+          ? '<span class="text-xs text-slate-400 italic">Sin proveedor registrado</span>'
+          : `<div class="text-xs space-y-0.5">
+              <p class="font-medium">${u.pr.proveedor_nombre || 'Por definir'} ${u.pr.numero_factura ? `(${u.pr.numero_factura})` : ''}</p>
+              <p>Costo: <strong>${fmt(u.pr.monto_costo, u.v.moneda)}</strong> · <span class="${u.pr.estado_pago === 'Pagada' ? 'text-emerald-700 font-semibold' : 'text-rose-600 font-semibold'}">${u.pr.estado_pago || 'Sin factura'}</span></p>
+              ${u.l.producto_detalle ? `<p class="text-slate-500">Lic: ${u.l.producto_detalle}</p>` : ''}
+            </div>`;
+
+        const detallesContrato = esCont ? `
+          <div class="flex flex-wrap gap-1.5 mt-1">
+            ${u.contrato_duracion ? `<span class="text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">${u.contrato_duracion}</span>` : ''}
+            ${u.contrato_soporte && u.contrato_soporte !== 'No aplica' ? `<span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-700">${u.contrato_soporte}</span>` : ''}
+            ${u.incluye_capacitacion ? `<span class="text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Incluye capacitación</span>` : ''}
+          </div>` : '';
 
         return `
           <tr class="hover:bg-slate-50">
             <td class="py-3.5 px-4 align-top">
-              <div class="font-bold text-xs mb-1">${u.mes_venta}</div>
-              <span class="px-2 py-0.5 rounded text-xs font-semibold ${esOC ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'}">${esOC ? 'Con OC' : 'Mantenimiento'}</span>
+              <div class="font-bold text-xs mb-1">${u.mes_venta || '-'}</div>
+              <span class="px-2 py-0.5 rounded text-xs font-semibold ${esCont ? 'bg-blue-100 text-blue-800' : 'bg-indigo-100 text-indigo-800'}">${esCont ? 'Contrato' : 'OC / OS'}</span>
             </td>
             <td class="py-3.5 px-4 align-top">
               <p class="font-bold text-slate-900">${u.cliente_nombre}</p>
               <p class="text-xs text-slate-600">${u.nombre_proyecto}</p>
-              ${u.oc_numero ? `<p class="text-xs text-indigo-600 font-medium">OC: ${u.oc_numero}</p>` : ''}
+              ${u.oc_numero ? `<p class="text-xs text-indigo-600 font-medium">${esCont ? 'Contrato' : 'OC/OS'}: ${u.oc_numero}</p>` : ''}
+              ${detallesContrato}
+              ${u.notas ? `<p class="text-xs text-slate-500 italic mt-1 bg-slate-50 border border-slate-200 rounded px-2 py-1">Nota: ${u.notas}</p>` : ''}
               ${links ? `<div class="text-xs mt-1">📎 ${links}</div>` : ''}
             </td>
             <td class="py-3.5 px-4 align-top">
@@ -735,10 +796,10 @@
     }
 
     function cambiarTipo() {
-      const esOC = document.querySelector('input[name="tipo"]:checked').value === 'OC';
-      document.getElementById('campoOCNumero').style.display = esOC ? 'block' : 'none';
-      document.getElementById('campoOCArchivo').style.display = esOC ? 'block' : 'none';
-      document.getElementById('seccionProveedorLicencia').style.display = esOC ? 'block' : 'none';
+      const esCont = document.querySelector('input[name="tipo"]:checked').value === 'CONTRATO';
+      document.getElementById('labelDocNumero').textContent = esCont ? 'N° de Contrato' : 'N° OC / OS';
+      document.getElementById('labelDocUrl').textContent = esCont ? 'Enlace Google Drive del Contrato' : 'Enlace Google Drive de la OC / OS';
+      document.getElementById('camposContrato').classList.toggle('hidden', !esCont);
     }
 
     document.querySelectorAll('input[name="tipo"]').forEach(r => r.addEventListener('change', cambiarTipo));
@@ -750,7 +811,6 @@
       document.getElementById('formProyecto').reset();
       ['proyectoId', 'ventaDocId', 'licenciaDocId', 'provDocId'].forEach(id => document.getElementById(id).value = '');
       document.getElementById('modalTitulo').textContent = 'Nuevo Expediente de Proyecto';
-      document.getElementById('selectorTipoBox').style.display = 'grid';
       document.getElementById('mes').value = new Date().toISOString().slice(0, 7);
       cambiarTipo();
       document.getElementById('modalProyecto').classList.remove('hidden');
@@ -772,11 +832,11 @@
     document.getElementById('buscador').addEventListener('input', renderProyectos);
 
     document.getElementById('btnExportar').addEventListener('click', () => {
-      const filas = [["Mes", "Tipo", "Cliente", "Proyecto", "OC", "Fact. Venta", "Monto Venta", "Proveedor", "Costo Prov.", "Venc. Prov.", "Estado Prov."]];
+      const filas = [["Mes", "Tipo", "Cliente", "Proyecto", "N° OC/Contrato", "Duración", "Soporte", "Incluye Capacitación", "Notas", "Fact. Venta", "Monto Venta", "Proveedor", "Costo Prov.", "Venc. Prov.", "Estado Prov."]];
       proyectos.forEach(p => {
         const v = ventas.find(x => x.proyecto_id === p.id) || {};
         const pr = proveedores.find(x => x.proyecto_id === p.id) || {};
-        filas.push([p.mes_venta, p.tipo_operacion, p.cliente_nombre, p.nombre_proyecto, p.oc_numero, v.numero_factura, v.monto_total, pr.proveedor_nombre, pr.monto_costo, pr.fecha_vencimiento, pr.estado_pago]);
+        filas.push([p.mes_venta, p.tipo_operacion, p.cliente_nombre, p.nombre_proyecto, p.oc_numero, p.contrato_duracion, p.contrato_soporte, p.incluye_capacitacion ? 'Sí' : 'No', p.notas, v.numero_factura, v.monto_total, pr.proveedor_nombre, pr.monto_costo, pr.fecha_vencimiento, pr.estado_pago]);
       });
       const csv = "\ufeff" + filas.map(r => r.map(x => `"${(x ?? '').toString().replace(/"/g, '""')}"`).join(";")).join("\n");
       const a = document.createElement("a");
