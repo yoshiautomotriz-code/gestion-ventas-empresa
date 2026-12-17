@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gestión Comercial y Proyectos - Firebase</title>
+  <title>Okinawatec | Control Comercial y Ciberseguridad</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #f8fafc; }
     .modal-backdrop { background-color: rgba(15, 23, 42, 0.55); backdrop-filter: blur(2px); }
@@ -16,12 +17,16 @@
   <!-- LOGIN -->
   <div id="vistaLogin" class="min-h-screen flex items-center justify-center p-4 bg-slate-900">
     <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-8 space-y-6">
-      <div class="text-center">
-        <div class="bg-indigo-600 w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3">
-          <i data-lucide="shield-lock" class="w-6 h-6 text-white"></i>
+      <div class="text-center space-y-3">
+        <div class="flex flex-col items-center justify-center gap-2">
+          <img src="logo-okinawatec.png" alt="Okinawatec" class="h-10 object-contain" onerror="this.style.display='none'" />
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-cyan-600"></i>
+            Soluciones de Ciberseguridad
+          </span>
         </div>
         <h1 class="text-xl font-bold text-slate-900">Acceso Privado Empresa</h1>
-        <p class="text-xs text-slate-500 mt-1">Base de Datos Relacional en Firebase (Plan Gratuito)</p>
+        <p class="text-xs text-slate-500">Base de Datos Relacional en Firebase (Plan Gratuito)</p>
       </div>
       <form id="formLogin" class="space-y-4">
         <div>
@@ -42,21 +47,25 @@
 
   <!-- APP PRINCIPAL -->
   <div id="vistaApp" class="hidden">
-    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+    <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="bg-indigo-600 p-2 rounded-lg">
-            <i data-lucide="database" class="w-5 h-5 text-white"></i>
-          </div>
-          <div>
-            <h1 class="font-bold text-base sm:text-lg leading-tight">Control Comercial y Tablas</h1>
-            <p id="usuarioActivo" class="text-xs text-slate-400">Firebase Spark</p>
+        <div class="flex items-center gap-3 sm:gap-4">
+          <img src="logo-okinawatec.png" alt="Okinawatec" class="h-8 sm:h-9 object-contain" onerror="this.style.display='none'" />
+          <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
+          <div class="flex items-center gap-2">
+            <div class="bg-cyan-50 border border-cyan-200 p-1.5 rounded-lg text-cyan-700" title="Ciberseguridad">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h1 class="font-bold text-sm sm:text-base text-slate-900 leading-tight">Control Comercial · Ciberseguridad</h1>
+              <p id="usuarioActivo" class="text-xs text-slate-500">Firebase Spark</p>
+            </div>
           </div>
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
-          <button id="btnNuevoCliente" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-lg flex items-center gap-1.5">
-            <i data-lucide="building-2" class="w-4 h-4 text-indigo-400"></i>
+          <button id="btnNuevoCliente" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg flex items-center gap-1.5">
+            <i data-lucide="building-2" class="w-4 h-4 text-indigo-600"></i>
             <span>+ Cliente</span>
           </button>
 
@@ -65,7 +74,7 @@
             <span>Nuevo Proyecto</span>
           </button>
 
-          <button id="btnSalir" title="Cerrar sesión" class="p-2 text-slate-400 hover:text-white rounded-lg">
+          <button id="btnSalir" title="Cerrar sesión" class="p-2 text-slate-400 hover:text-rose-600 rounded-lg">
             <i data-lucide="log-out" class="w-5 h-5"></i>
           </button>
         </div>
@@ -121,6 +130,20 @@
           </div>
           <p id="kpiMargen" class="text-2xl font-bold text-emerald-700 mt-2">S/ 0.00</p>
           <p class="text-xs text-slate-500 mt-1">Ingresos menos costos prov.</p>
+        </div>
+      </section>
+
+      <!-- Gráfico de Ventas Mes a Mes -->
+      <section class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Evolución de Ventas Mes a Mes</h2>
+            <p class="text-xs text-slate-500">Comparativo mensual entre Órdenes (OC / OS) y Contratos</p>
+          </div>
+          <i data-lucide="bar-chart-3" class="w-5 h-5 text-indigo-600"></i>
+        </div>
+        <div class="relative h-64 w-full">
+          <canvas id="graficoVentasMes"></canvas>
         </div>
       </section>
 
@@ -307,7 +330,7 @@
             </label>
           </div>
 
-          <!-- Notas u Observaciones (visible siempre) -->
+          <!-- Notas u Observaciones -->
           <div>
             <label class="block text-xs font-medium mb-1">Notas / Observaciones (ej. detalle de capacitación, horarios, entregables)</label>
             <textarea id="notas_proyecto" rows="2" placeholder="Ej. Incluye 1 capacitación virtual de 4 horas para el área de TI..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white"></textarea>
@@ -425,6 +448,7 @@
     const db = getFirestore(app);
 
     let clientes = [], proyectos = [], ventas = [], licencias = [], proveedores = [];
+    let chartVentas = null;
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -474,6 +498,49 @@
       onSnapshot(collection(db, "facturas_proveedor"), snap => {
         proveedores = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderProyectos();
+      });
+    }
+
+    function actualizarGrafico(unidos) {
+      const porMes = {};
+      unidos.forEach(u => {
+        const mes = u.mes_venta || 'Sin mes';
+        if (!porMes[mes]) porMes[mes] = { oc: 0, contrato: 0 };
+        const monto = Number(u.v.monto_total || 0);
+        if (u.tipo_operacion === 'CONTRATO') porMes[mes].contrato += monto;
+        else porMes[mes].oc += monto;
+      });
+
+      const labels = Object.keys(porMes).sort();
+      const dataOC = labels.map(m => porMes[m].oc);
+      const dataCont = labels.map(m => porMes[m].contrato);
+
+      const ctx = document.getElementById('graficoVentasMes').getContext('2d');
+      if (chartVentas) chartVentas.destroy();
+
+      chartVentas = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'OC / OS', data: dataOC, backgroundColor: '#4f46e5', borderRadius: 6 },
+            { label: 'Contratos', data: dataCont, backgroundColor: '#0284c7', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, ticks: { callback: val => 'S/ ' + val.toLocaleString('es-PE') } }
+          },
+          plugins: {
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: S/ ${Number(ctx.raw).toLocaleString('es-PE', { minimumFractionDigits: 2 })}`
+              }
+            }
+          }
+        }
       });
     }
 
@@ -546,7 +613,6 @@
         finalProyId = refP.id;
       }
 
-      // Tabla facturas_venta
       const dataVenta = {
         proyecto_id: finalProyId,
         numero_factura: document.getElementById('venta_factura').value.trim(),
@@ -559,7 +625,6 @@
       if (vId) await updateDoc(doc(db, "facturas_venta", vId), dataVenta);
       else await addDoc(collection(db, "facturas_venta"), dataVenta);
 
-      // Tablas licencias y facturas_proveedor (si llenaron algún dato)
       const licDetalle = document.getElementById('lic_detalle').value.trim();
       const licUrl = document.getElementById('lic_url').value.trim();
       const lId = document.getElementById('licenciaDocId').value;
@@ -685,7 +750,8 @@
         return { ...p, v, l, pr, diasVenc };
       });
 
-      // Alertas de facturas de proveedores
+      actualizarGrafico(unidos);
+
       const alertas = unidos.filter(u => u.pr.estado_pago === 'Pendiente' && u.diasVenc !== null && u.diasVenc <= 7);
       const panelAlertas = document.getElementById('panelAlertas');
       if (alertas.length > 0) {
