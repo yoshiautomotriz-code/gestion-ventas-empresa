@@ -395,6 +395,10 @@
               <p id="calc_venta_neto" class="font-bold text-emerald-700 text-sm">S/ 0.00</p>
             </div>
           </div>
+          <div>
+            <label class="block text-xs font-medium mb-1">Observaciones / Notas de Facturación</label>
+            <textarea id="venta_notas" rows="2" placeholder="Ej. Pago a la conformidad, esperar constancia de detracción BN, cuota 001..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white"></textarea>
+          </div>
         </div>
 
        <!-- Tablas Licencias y Facturas Proveedor (USD + TC SUNAT + Detracción) -->
@@ -716,7 +720,8 @@ function actualizarCalcProveedor() {
         impuesto_monto: Number((ventaMonto * (ventaImpPct / 100)).toFixed(2)),
         neto_cobrar: Number((ventaMonto * (1 - ventaImpPct / 100)).toFixed(2)),
         estado_cobro: document.getElementById('venta_estado').value,
-        archivo_url: document.getElementById('venta_url').value.trim()
+        archivo_url: document.getElementById('venta_url').value.trim(),
+        notas: document.getElementById('venta_notas').value.trim()
       };
       const vId = document.getElementById('ventaDocId').value;
       if (vId) await updateDoc(doc(db, "facturas_venta", vId), dataVenta);
@@ -811,6 +816,7 @@ function actualizarCalcProveedor() {
       document.getElementById('venta_estado').value = v.estado_cobro || 'Pendiente';
       document.getElementById('venta_url').value = v.archivo_url || '';
       document.getElementById('venta_impuesto_tipo').value = v.impuesto_tipo || 'NINGUNO';
+      document.getElementById('venta_notas').value = v.notas || '';
       actualizarCalcVenta();
 
       document.getElementById('lic_detalle').value = l.producto_detalle || '';
