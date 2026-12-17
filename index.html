@@ -338,12 +338,13 @@
         </div>
 
         <!-- Tabla Facturas Venta -->
+       <!-- Tabla Facturas Venta (Detracción 10/12% o Retención 3%) -->
         <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100 space-y-3">
           <h4 class="font-bold text-xs uppercase text-indigo-800">Tabla: facturas_venta (Nuestra Factura)</h4>
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div>
               <label class="block text-xs font-medium mb-1">N° Factura</label>
-              <input type="text" id="venta_factura" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white" />
+              <input type="text" id="venta_factura" placeholder="F001-00000513" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white" />
             </div>
             <div>
               <label class="block text-xs font-medium mb-1">Moneda</label>
@@ -354,7 +355,7 @@
             </div>
             <div>
               <label class="block text-xs font-medium mb-1">Monto Total</label>
-              <input type="number" step="0.01" id="venta_monto" value="0" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white" />
+              <input type="number" step="0.01" id="venta_monto" value="0" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white font-semibold" />
             </div>
             <div>
               <label class="block text-xs font-medium mb-1">Estado Cobro</label>
@@ -362,12 +363,37 @@
                 <option value="Pendiente">Pendiente</option>
                 <option value="Pagada">Pagada</option>
                 <option value="Detraccion">Con Detracción</option>
+                <option value="Retencion">Con Retención</option>
               </select>
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-medium mb-1">Enlace Google Drive Factura Venta</label>
-            <input type="url" id="venta_url" placeholder="https://drive.google.com/..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-indigo-900 mb-1">Tipo de Impuesto (Detracción / Retención)</label>
+              <select id="venta_impuesto_tipo" class="w-full text-sm border border-indigo-300 rounded-lg px-3 py-2 bg-white">
+                <option value="NINGUNO">Ninguno (0%)</option>
+                <option value="DETRACCION_10">Detracción (10%)</option>
+                <option value="DETRACCION_12">Detracción (12%)</option>
+                <option value="RETENCION_3">Retención (3%)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium mb-1">Enlace Google Drive Factura Venta</label>
+              <input type="url" id="venta_url" placeholder="https://drive.google.com/..." class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white" />
+            </div>
+          </div>
+
+          <!-- Resumen automático de Detracción / Retención y Neto a Cobrar -->
+          <div class="bg-white border border-indigo-200 rounded-lg p-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div>
+              <p class="text-slate-500">Monto <span id="lbl_venta_imp_tipo">Impuesto</span> (<span id="lbl_venta_imp_pct">0</span>%)</p>
+              <p id="calc_venta_imp" class="font-bold text-amber-700 text-sm">S/ 0.00</p>
+            </div>
+            <div>
+              <p class="text-slate-500">Neto a Cobrar del Cliente</p>
+              <p id="calc_venta_neto" class="font-bold text-emerald-700 text-sm">S/ 0.00</p>
+            </div>
           </div>
         </div>
 
@@ -623,6 +649,28 @@ function actualizarCalcProveedor() {
     ['prov_monto_usd', 'prov_tc', 'prov_detraccion_pct'].forEach(id => {
       document.getElementById(id).addEventListener('input', actualizarCalcProveedor);
     });
+    function actualizarCalcVenta() {
+      const monto = parseFloat(document.getElementById('venta_monto').value) || 0;
+      const mon = document.getElementById('venta_moneda').value;
+      const tipo = document.getElementById('venta_impuesto_tipo').value;
+
+      let pct = 0, label = 'Impuesto';
+      if (tipo === 'DETRACCION_10') { pct = 10; label = 'Detracción'; }
+      else if (tipo === 'DETRACCION_12') { pct = 12; label = 'Detracción'; }
+      else if (tipo === 'RETENCION_3') { pct = 3; label = 'Retención'; }
+
+      const impMonto = monto * (pct / 100);
+      const neto = monto - impMonto;
+
+      document.getElementById('lbl_venta_imp_tipo').textContent = label;
+      document.getElementById('lbl_venta_imp_pct').textContent = pct;
+      document.getElementById('calc_venta_imp').textContent = fmt(impMonto, mon);
+      document.getElementById('calc_venta_neto').textContent = fmt(neto, mon);
+    }
+    ['venta_monto', 'venta_moneda', 'venta_impuesto_tipo'].forEach(id => {
+      document.getElementById(id).addEventListener('input', actualizarCalcVenta);
+      document.getElementById(id).addEventListener('change', actualizarCalcVenta);
+    });
     // Guardar Proyecto + Tablas Relacionadas
     document.getElementById('formProyecto').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -655,11 +703,18 @@ function actualizarCalcProveedor() {
         finalProyId = refP.id;
       }
 
+     const ventaMonto = parseFloat(document.getElementById('venta_monto').value) || 0;
+      const ventaImpTipo = document.getElementById('venta_impuesto_tipo').value;
+      const ventaImpPct = ventaImpTipo === 'DETRACCION_10' ? 10 : ventaImpTipo === 'DETRACCION_12' ? 12 : ventaImpTipo === 'RETENCION_3' ? 3 : 0;
       const dataVenta = {
         proyecto_id: finalProyId,
         numero_factura: document.getElementById('venta_factura').value.trim(),
         moneda: document.getElementById('venta_moneda').value,
-        monto_total: parseFloat(document.getElementById('venta_monto').value) || 0,
+        monto_total: ventaMonto,
+        impuesto_tipo: ventaImpTipo,
+        impuesto_pct: ventaImpPct,
+        impuesto_monto: Number((ventaMonto * (ventaImpPct / 100)).toFixed(2)),
+        neto_cobrar: Number((ventaMonto * (1 - ventaImpPct / 100)).toFixed(2)),
         estado_cobro: document.getElementById('venta_estado').value,
         archivo_url: document.getElementById('venta_url').value.trim()
       };
@@ -755,6 +810,8 @@ function actualizarCalcProveedor() {
       document.getElementById('venta_monto').value = v.monto_total || 0;
       document.getElementById('venta_estado').value = v.estado_cobro || 'Pendiente';
       document.getElementById('venta_url').value = v.archivo_url || '';
+      document.getElementById('venta_impuesto_tipo').value = v.impuesto_tipo || 'NINGUNO';
+      actualizarCalcVenta();
 
       document.getElementById('lic_detalle').value = l.producto_detalle || '';
       document.getElementById('lic_vencimiento').value = l.fecha_vencimiento || '';
